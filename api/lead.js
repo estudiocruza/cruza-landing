@@ -1,6 +1,42 @@
 // Recibe los datos del formulario y los guarda en Supabase (tabla "leads").
 // La clave secreta vive en las variables de entorno de Vercel, nunca en el código.
 module.exports = async (req, res) => {
+  // --- DIAGNOSTICO TEMPORAL (se elimina después) ---
+  if (req.method === 'GET') {
+    const url = process.env.SUPABASE_URL || '';
+    const key = process.env.SUPABASE_SECRET_KEY || '';
+    let testStatus = null, testBody = null;
+    try {
+      const r = await fetch(url + '/rest/v1/leads', {
+        method: 'POST',
+        headers: {
+          'apikey': key,
+          'Authorization': 'Bearer ' + key,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({
+          nombre: '__diagnostico__', mail: 'd@d.com', telefono: '0',
+          marca: 'diag', servicios: ['diag'], presupuesto: 'diag', estado: 'Nuevo'
+        })
+      });
+      testStatus = r.status;
+      testBody = await r.text();
+    } catch (e) {
+      testBody = 'fetch fallo: ' + e.message;
+    }
+    res.status(200).json({
+      url_configurada: url ? (url.slice(0, 35) + '...') : 'VACIA',
+      url_termina_en_barra: url.endsWith('/'),
+      clave_empieza_con: key ? key.slice(0, 10) : 'VACIA',
+      clave_largo: key.length,
+      prueba_insert_status: testStatus,
+      prueba_insert_respuesta: testBody
+    });
+    return;
+  }
+  // --- FIN DIAGNOSTICO ---
+
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'Method not allowed' });
     return;
