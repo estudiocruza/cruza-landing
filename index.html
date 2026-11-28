@@ -475,6 +475,30 @@ const FORM_FIELDS = `
 
 function fireLead(){ if(typeof fbq==='function'){ try{ fbq('track','Lead'); }catch(e){} } }
 
+// Captura de dónde vino el lead (UTM del anuncio)
+function getUTMs(){
+  const p=new URLSearchParams(location.search);
+  const utm_source=p.get('utm_source')||'';
+  const utm_medium=p.get('utm_medium')||'';
+  const utm_campaign=p.get('utm_campaign')||'';
+  const utm_content=p.get('utm_content')||'';
+  return {utm_source,utm_medium,utm_campaign,utm_content,origen:(utm_content||utm_campaign||utm_source||'')};
+}
+// Junta todos los datos del formulario
+function collectData(form){
+  const v=n=>{const el=form.querySelector('[name="'+n+'"]');return el?el.value.trim():'';};
+  const servicios=[...form.querySelectorAll('[name="servicio"]:checked')].map(c=>c.value);
+  const inv=(form.querySelector('[name="inv"]:checked')||{}).value||'';
+  return Object.assign({
+    nombre:v('nombre'),mail:v('mail'),telefono:v('tel'),marca:v('marca'),
+    web:v('web'),instagram:v('ig'),servicios,problema:v('problema'),presupuesto:inv
+  },getUTMs());
+}
+// Guarda el lead en Supabase (vía la función /api/lead). Fire-and-forget con keepalive.
+function saveLead(data){
+  try{ fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true}).catch(()=>{}); }catch(e){}
+}
+
 function setupForm(form,onValid){
   if(!form) return;
   form.querySelector('.form-fields').innerHTML = FORM_FIELDS;
@@ -495,8 +519,9 @@ function setupForm(form,onValid){
     form.querySelector('.svc-err').style.display = svcOk?'none':'block';
     if(!form.reportValidity()) return;
     if(!svcOk){ form.querySelector('.svc-checks').scrollIntoView({block:'center',behavior:'smooth'}); return; }
-    fireLead();                 // Fase 5: evento Lead a Meta (cuando esté el píxel)
-    onValid(form);              // Fase 2: acá los datos se guardarán en Supabase
+    saveLead(collectData(form));   // Fase 2: guarda el lead en Supabase (estado "Nuevo")
+    fireLead();                    // Fase 5: evento Lead a Meta (cuando esté el píxel)
+    onValid(form);
   });
 }
 
