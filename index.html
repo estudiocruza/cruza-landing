@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRUZA® — Dirección de marca + pauta</title>
+<meta name="description" content="Estudio independiente de dirección de marca. Estrategia de comunicación, identidad y pauta bajo un mismo criterio. No hay fórmula, hay criterio.">
+<link rel="icon" type="image/png" href="favicon.png">
+<!-- META PIXEL — placeholder. Reemplazar TU_PIXEL_ID. El evento "Lead" se dispara al enviar el form.
+<script>!function(f,b,e,v,n,t,s){}(); fbq('init','TU_PIXEL_ID'); fbq('track','PageView');</script> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400;125,500&family=Manrope:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141310;
+  --paper:#ececea;
+  --lima:#cce100;        /* lima brillante (sobre negro) */
+  --lima-dk:#a7bb00;     /* lima oscurecido (sobre blanco, legible) */
+  --acc:var(--lima-dk);  /* acento según fondo */
+  --grey:#86857c;
+  --grey-d:#9a998f;
+  --rule:rgba(20,19,16,.22);
+  --rule-d:rgba(236,236,234,.2);
+  --grid:rgba(20,19,16,.055);
+  --grid-d:rgba(236,236,234,.07);
+  --max:1320px;
+}
+.dark{--acc:var(--lima);--rule:var(--rule-d);--grey:var(--grey-d)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 40px;position:relative}
+.wrap::before{content:"";position:absolute;inset:0 40px;pointer-events:none;background-image:linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:calc(100%/4) 100%;z-index:0}
+.flat .wrap::before{display:none}
+.wrap>*{position:relative;z-index:1}
+section{padding:118px 0;position:relative}
+.dark{background:var(--ink);color:var(--paper)}
+
+/* TYPE */
+.xp{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:400;line-height:1.0;letter-spacing:-.015em}
+.t-hero{font-size:clamp(46px,7.8vw,116px);line-height:.99;margin-left:-.045em}
+.t-xl{font-size:clamp(33px,4.7vw,60px);line-height:1.03;margin-left:-.04em}
+.t-lg{font-size:clamp(27px,3.6vw,46px);line-height:1.05;margin-left:-.04em}
+.t-md{font-size:clamp(22px,2.9vw,34px);line-height:1.08;margin-left:-.04em}
+.ln{display:block}
+.sl{display:inline-block;width:.33em;height:.96em;background:#cce100;transform:skewX(-15deg);vertical-align:-.14em;margin:0 .16em}
+h1,h2,h3{font-weight:400}
+a{color:inherit;text-decoration:none}
+.mono{font-family:'DM Mono',ui-monospace,monospace;letter-spacing:.015em;font-size:.74rem;font-weight:400}
+.sec{text-transform:uppercase;letter-spacing:.04em}
+
+/* buttons & action links */
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:'DM Mono',monospace;font-size:.78rem;letter-spacing:.02em;border:1.5px solid var(--ink);padding:15px 22px;transition:background .16s,color .16s,border-color .16s;cursor:pointer;background:transparent;color:var(--ink)}
+.btn:hover{background:var(--lima);color:var(--ink);border-color:var(--lima)}
+.btn-solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn-solid:hover{background:var(--lima);color:var(--ink);border-color:var(--lima)}
+.alink{font-family:'DM Mono',monospace;font-size:.78rem;letter-spacing:.02em;display:inline-flex;align-items:center;gap:10px;transition:color .16s}
+.alink .arw{transition:transform .16s;display:inline-block}
+.alink:hover{color:var(--acc)}
+.alink:hover .arw{transform:translate(3px,-3px)}
+
+/* header */
+header{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
+.logo-img{width:auto;display:block}
+nav .logo-img{height:40px}
+nav .links{display:flex;align-items:center;gap:32px}
+nav .links a.txt{font-family:'DM Mono',monospace;font-size:.76rem;letter-spacing:.02em;transition:color .16s}
+nav .links a.txt:hover{color:var(--acc)}
+@media(max-width:820px){nav .links a.hide{display:none}}
+
+/* section id row */
+.sid{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;color:var(--grey);margin-bottom:48px}
+
+/* 01 HERO */
+.hero{padding-top:92px;padding-bottom:0}
+.hero h1{margin-bottom:40px}
+.hero .lead{font-size:clamp(15px,1.7vw,19px);max-width:50%;line-height:1.45;color:#44433b}
+.hero .btn{margin-top:38px}
+.hero-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);margin-top:72px;padding:20px 0}
+.dn{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+/* 02 PUNTO DE PARTIDA */
+.qgrid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule)}
+.qgrid .q{padding:26px 40px 26px 0;border-bottom:1px solid var(--rule);display:flex;gap:20px}
+.qgrid .q:nth-child(odd){border-right:1px solid var(--rule)}
+.qgrid .q:nth-child(even){padding-left:40px}
+.qgrid .q .n{font-family:'DM Mono',monospace;font-size:.8rem;color:var(--acc);padding-top:4px}
+.qgrid .q p{font-size:1.04rem;line-height:1.35;color:#2c2b24}
+.part-mid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:72px;align-items:start}
+.part-mid .col-t{padding-right:40px}
+.part-mid .body{padding-left:40px}
+.part-mid .body p{margin-bottom:16px;color:#4a493f;font-size:.98rem}
+.destacado{margin-left:-40px;width:calc(100% + 40px);border:1px solid var(--ink);padding:16px 24px 16px 40px;color:var(--ink);font-weight:500;font-size:.98rem;line-height:1.4;margin-top:6px}
+@media(max-width:760px){.qgrid{grid-template-columns:1fr}.qgrid .q:nth-child(odd){border-right:none}.qgrid .q:nth-child(even){padding-left:0}.part-mid{grid-template-columns:1fr;gap:28px}.part-mid .col-t{padding-right:0}.part-mid .body{padding-left:0}.destacado{margin-left:0;width:100%;padding:16px 20px}}
+
+/* 03 PROPUESTA */
+.svc-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:68px}
+.svc-head .sub{justify-self:end;text-align:right;color:var(--grey-d);font-size:1rem;max-width:34ch;line-height:1.45}
+.acc{border-top:1px solid var(--rule-d)}
+.item{border-bottom:1px solid var(--rule-d)}
+.item .hd{display:grid;grid-template-columns:50px 1fr auto auto;gap:22px;align-items:start;padding:36px 0;cursor:pointer}
+.item .num{font-family:'DM Mono',monospace;font-size:.86rem;padding-top:9px;color:var(--grey-d);transition:color .18s}
+.item .ttl{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:400;font-size:clamp(22px,3vw,33px);line-height:1;transition:color .18s}
+.item .baj{color:var(--grey-d);margin-top:11px;font-size:.96rem}
+.item .tag{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--grey-d);padding-top:10px;white-space:nowrap}
+.item .tog{font-family:'DM Mono',monospace;font-size:1.25rem;line-height:1;padding-top:5px;color:var(--grey-d);transition:color .18s}
+.item.open .num,.item.open .tog,.item.open .ttl{color:var(--lima)}
+.item .body{display:grid;grid-template-columns:1.45fr .85fr;gap:56px;max-height:0;overflow:hidden;transition:max-height .4s ease,opacity .3s;opacity:0;padding-left:72px;align-items:start}
+.item.open .body{max-height:560px;opacity:1;padding-bottom:40px}
+.item .body .desc{color:#d2d2cb;font-size:1rem;line-height:1.55}
+.item .body .qt{align-self:start}
+.item .body .qt .lbl{font-family:'DM Mono',monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--grey-d);margin-bottom:13px}
+.item .body .qt ul{list-style:none;font-size:.82rem;line-height:1.5;color:var(--grey-d);font-weight:400}
+.item .body .qt li{padding:4px 0;display:flex;gap:9px}
+.item .body .qt li::before{content:"—";color:var(--grey-d)}
+.svc-cta{margin-top:12px;color:var(--lima)}
+.svc-cta:hover{color:var(--lima);opacity:.75}
+@media(max-width:760px){.svc-head{grid-template-columns:1fr}.svc-head .sub{justify-self:start;text-align:left}.item .hd{grid-template-columns:40px 1fr auto;gap:14px}.item .tag{display:none}.item .body{grid-template-columns:1fr;gap:24px;padding-left:0}.item.open .body{max-height:900px}}
+
+/* 04 DETRÁS DE CRUZA */
+.dif-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.dif-grid .col-t{padding-right:40px}
+.dif .body{padding-left:40px;font-size:1rem;line-height:1.6;color:#44433b}
+.dif .body p{margin-bottom:16px}
+.dif .cierre{padding-left:40px;margin-top:30px;font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:400;font-size:clamp(17px,2vw,23px);line-height:1.28}
+@media(max-width:760px){.dif-grid{grid-template-columns:1fr;gap:26px}.dif-grid .col-t{padding-right:0}.dif .body,.dif .cierre{padding-left:0}}
+
+/* 05 FORMA DE TRABAJAR */
+.ft-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule-d);margin-top:50px}
+.ft-grid .cell{padding:34px 28px 44px;border-right:1px solid var(--rule-d);transition:background .2s}
+.ft-grid .cell:last-child{border-right:none}
+.ft-grid .cell .lbl{font-family:'DM Mono',monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--grey-d);margin-bottom:24px;transition:color .2s}
+.ft-grid .cell h3{font-family:'Manrope',sans-serif;font-weight:600;font-size:1.3rem;line-height:1.12;margin-bottom:15px;transition:color .2s}
+.ft-grid .cell p{color:#b4b4ac;font-size:.9rem;line-height:1.5;transition:color .2s}
+.ft-grid .cell:hover{background:var(--lima)}
+.ft-grid .cell:hover .lbl,.ft-grid .cell:hover h3,.ft-grid .cell:hover p{color:var(--ink)}
+@media(max-width:900px){.ft-grid{grid-template-columns:1fr 1fr}.ft-grid .cell{border-bottom:1px solid var(--rule-d)}.ft-grid .cell:nth-child(2n){border-right:none}}
+@media(max-width:520px){.ft-grid{grid-template-columns:1fr}.ft-grid .cell{border-right:none}}
+
+/* 06 ARRANCAMOS */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);margin-top:46px}
+.steps .st{padding:26px 26px 34px;border-right:1px solid var(--rule)}
+.steps .st:last-child{border-right:none}
+.steps .st .n{font-family:'DM Mono',monospace;color:var(--acc);font-size:.8rem;margin-bottom:15px}
+.steps .st h3{font-size:1.06rem;font-weight:600;margin-bottom:8px}
+.steps .st p{color:#56554a;font-size:.88rem;line-height:1.45}
+@media(max-width:820px){.steps{grid-template-columns:1fr 1fr}.steps .st:nth-child(2n){border-right:none}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}.steps .st{border-right:none}}
+
+/* 07 CONTACTO */
+.ct-top{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:end;margin-bottom:42px}
+.ct-top .lead{font-size:clamp(15px,1.7vw,18px);color:#44433b;line-height:1.45;max-width:42ch;padding-bottom:6px}
+form{max-width:820px}
+.frow3{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:30px}
+.fgroup{margin-bottom:40px}
+.fgroup-t{font-family:'DM Mono',monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink);padding-bottom:13px;margin-bottom:24px;border-bottom:1px solid var(--rule)}
+.req{color:var(--lima-dk);font-weight:700}
+.opt,.hint{color:var(--grey);font-weight:400}
+.svc-err{display:none;color:#c0392b;font-size:.74rem;margin-top:9px;font-family:'DM Mono',monospace}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:26px}
+.field.full{grid-column:1/-1}
+label{font-family:'DM Mono',monospace;font-size:.78rem;color:#4e4c43;letter-spacing:.01em;line-height:1.3}
+input,textarea{font-family:'Manrope',sans-serif;font-size:.95rem;padding:9px 2px;border:none;border-bottom:1.5px solid var(--rule);background:transparent;color:var(--ink);width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--ink)}
+textarea{min-height:52px;resize:vertical}
+.more{display:none}
+.more.show{display:block}
+.checks{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.chk{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--rule);padding:9px 13px;cursor:pointer;font-size:.82rem;user-select:none;transition:.14s}
+.chk:hover{border-color:var(--ink)}
+.chk input{width:auto;accent-color:var(--lima-dk)}
+.chk.on{border-color:var(--lima-dk)}
+.rad{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--rule);cursor:pointer;font-size:.82rem}
+.rad input{width:auto;accent-color:var(--lima-dk)}
+.inline-rad{display:flex;gap:26px}
+.inline-rad .rad{border:none;padding:4px 0}
+.form-btn{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--ink);color:var(--paper);border:1.5px solid var(--ink);cursor:pointer;font-family:'DM Mono',monospace;font-size:.8rem;letter-spacing:.02em;padding:19px 22px;margin-top:20px;transition:background .16s,color .16s,border-color .16s}
+.form-btn:hover{background:var(--lima);color:var(--ink);border-color:var(--lima)}
+.thanks{display:none;border-top:1px solid var(--rule);padding-top:38px;margin-top:8px}
+.thanks.show{display:block}
+.thanks .big{font-family:'Manrope',sans-serif;font-weight:600;font-size:clamp(19px,2.3vw,27px);line-height:1.2;color:var(--ink)}
+.thanks .small{font-size:.98rem;color:var(--grey);margin-top:11px;max-width:48ch;line-height:1.5}
+@media(max-width:760px){.ct-top{grid-template-columns:1fr;gap:20px;align-items:start}.frow3{grid-template-columns:1fr}}
+
+/* 08 FOOTER */
+footer{background:var(--ink);color:var(--paper);padding:92px 0 46px}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:30px;padding-bottom:44px;border-bottom:1px solid var(--rule-d)}
+.foot-top .logo-img{height:40px}
+.foot-contact{font-family:'DM Mono',monospace;font-size:.72rem;line-height:2.2;text-align:right;color:var(--grey-d)}
+.foot-contact a,.foot-contact span{display:block}
+.foot-contact a:hover{color:var(--lima)}
+.foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:22px;color:var(--grey-d);font-size:.72rem}
+
+/* WhatsApp flotante */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:200;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 22px rgba(0,0,0,.22);transition:transform .16s}
+.wa-float:hover{transform:scale(1.07)}
+.wa-trigger{cursor:pointer}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+
+/* Modal WhatsApp (calificador) */
+.wa-modal{position:fixed;inset:0;z-index:300;display:none}
+.wa-modal.show{display:block}
+.wa-backdrop{position:absolute;inset:0;background:rgba(20,19,16,.6)}
+.wa-panel{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(960px,92vw);max-height:90vh;overflow:auto;background:var(--paper);padding:50px 44px}
+.wa-close{position:absolute;top:14px;right:18px;background:none;border:none;font-size:1.8rem;cursor:pointer;color:var(--ink);line-height:1}
+.wa-close:hover{color:var(--lima-dk)}
+.wa-grid{display:grid;grid-template-columns:.9fr 1.3fr;gap:46px;align-items:start}
+.wa-title{padding-top:6px}
+.wa-panel .form-btn{background:#25d366;border-color:#25d366;color:#fff}
+.wa-panel .form-btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(max-width:760px){.wa-panel{padding:42px 22px}.wa-grid{grid-template-columns:1fr;gap:24px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="#inicio"><img class="logo-img" src="cruza-negro.png" alt="CRUZA®"></a>
+      <div class="links">
+        <a href="#servicios" class="txt hide">Servicios</a>
+        <a href="#trabajo" class="txt hide">Cómo trabajo</a>
+        <a href="#contacto" class="btn btn-solid">Trabajemos juntos</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- 01 HERO -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="sid">
+      <span class="mono sec">01 / Estudio independiente. Dirección de marca + pauta</span>
+      <span class="mono sec">Bs As / Argentina</span>
+    </div>
+    <h1 class="xp t-hero"><span class="ln">No hay fórmula <span class="sl"></span></span><span class="ln">Hay criterio</span></h1>
+    <p class="lead">Estrategia de comunicación, identidad y pauta bajo un mismo criterio. Tu marca no necesita hacer de todo. Necesita entender qué hacer, para quién y por qué.</p>
+    <a href="#contacto" class="btn">Veamos qué necesitás <span>↗</span></a>
+    <div class="hero-foot">
+      <span class="mono" style="color:var(--grey)">Diseño + Estrategia + Paid media</span>
+      <a href="#partida" class="alink">Empecemos por acá <span class="dn">↓</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 02 EL PUNTO DE PARTIDA -->
+<section class="flat" id="partida">
+  <div class="wrap">
+    <div class="sid"><span class="mono sec">02 / El punto de partida</span></div>
+    <h2 class="xp t-md" style="margin-bottom:46px"><span class="ln">¿Qué está pasando</span><span class="ln">con tu marca?</span></h2>
+    <div class="qgrid">
+      <div class="q"><span class="n">01</span><p>¿Invertís en anuncios y no sabés si realmente están rindiendo?</p></div>
+      <div class="q"><span class="n">02</span><p>¿Te consultan, pero casi nadie avanza después del presupuesto?</p></div>
+      <div class="q"><span class="n">03</span><p>¿Tu negocio creció y tu marca sigue mostrando otra cosa?</p></div>
+      <div class="q"><span class="n">04</span><p>¿Publicás, cambiás, probás <span class="sl"></span> y seguís sin saber qué funciona?</p></div>
+    </div>
+    <div class="part-mid">
+      <h2 class="xp t-lg col-t" style="font-size:clamp(22px,2.8vw,36px)"><span class="ln">Entender primero <span class="sl"></span></span><span class="ln">definir qué hacer después.</span></h2>
+      <div class="body">
+        <p>No todas las marcas necesitan lo mismo. Muchas marcas hacen mucho y no saben qué funciona, qué no y por qué.</p>
+        <p>Por eso el proceso empieza por entender qué está pasando con tu marca. Y a partir de ahí definimos qué hay que hacer para crecer.</p>
+        <p class="destacado">No te voy a vender un método. La estrategia y las decisiones dependen de lo que necesita tu negocio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 PROPUESTA (negro) -->
+<section class="dark flat" id="servicios">
+  <div class="wrap">
+    <div class="sid"><span class="mono sec">03 / Propuesta</span><span class="mono">Tres niveles <span class="sl"></span> Una misma mirada</span></div>
+    <div class="svc-head">
+      <h2 class="xp t-lg">¿Cómo puedo ayudarte?</h2>
+      <p class="sub">Qué ofrecés, cómo lo mostrás y qué hacés para vender necesitan una misma dirección.</p>
+    </div>
+    <div class="acc">
+      <div class="item open">
+        <div class="hd"><span class="num">01</span><div><div class="ttl">Consultoría estratégica</div><div class="baj">Entender dónde estás y decidir cómo seguir.</div></div><span class="tag">[ Proyecto puntual ]</span><span class="tog">+</span></div>
+        <div class="body">
+          <div class="desc">Reviso y analizo tu oferta, tu público, tu comunicación y tus resultados para identificar problemas, detectar oportunidades, ordenar prioridades y definir próximos pasos.
+            <br><br><a href="#contacto" class="alink svc-cta">Empecemos por acá <span class="arw">↗</span></a></div>
+          <div class="qt"><div class="lbl">Qué trabajamos</div><ul>
+            <li>Diagnóstico de marca, identidad visual y comunicación</li>
+            <li>Detección de puntos críticos y oportunidades</li>
+            <li>Plan de acción priorizado</li></ul></div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="hd"><span class="num">02</span><div><div class="ttl">Branding</div><div class="baj">Identidad y posicionamiento para tu marca.</div></div><span class="tag">[ Proyecto con etapas ]</span><span class="tog">+</span></div>
+        <div class="body">
+          <div class="desc">Cuando tu marca todavía no existe, o cuando dejó de representar lo que hacés. Definición de base estratégica y una identidad visual y verbal que exprese lo que tu negocio tiene para ofrecer.
+            <br><br><a href="#contacto" class="alink svc-cta">Hablemos de la marca <span class="arw">↗</span></a></div>
+          <div class="qt"><div class="lbl">Qué trabajamos</div><ul>
+            <li>Posicionamiento y propuesta de valor</li>
+            <li>Identidad visual y criterios de comunicación</li>
+            <li>Sistema de marca y aplicaciones necesarias</li></ul></div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="hd"><span class="num">03</span><div><div class="ttl">Dirección de marca + pauta</div><div class="baj">Estrategia de comunicación y campañas.</div></div><span class="tag">[ Acompañamiento mensual ]</span><span class="tog">+</span></div>
+        <div class="body">
+          <div class="desc">Para que tu comunicación orgánica y publicitaria respondan al mismo objetivo: crecer. Cruzamos dirección de marca con pauta: qué decir y a quién hablarle. Plan estratégico, guiones, gestión y optimización de campañas.
+            <br><br><a href="#contacto" class="alink svc-cta">Arranquemos ahora <span class="arw">↗</span></a></div>
+          <div class="qt"><div class="lbl">Qué trabajamos</div><ul>
+            <li>Plan estratégico de comunicación</li>
+            <li>Planificación y gestión de campañas en Meta</li>
+            <li>Pruebas, seguimiento y ajustes según resultados</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 DETRÁS DE CRUZA -->
+<section id="trabajo">
+  <div class="wrap">
+    <div class="sid"><span class="mono sec">04 / Detrás de CRUZA</span></div>
+    <div class="dif-grid dif">
+      <h2 class="xp t-lg col-t"><span class="ln">¿Por qué</span><span class="ln">conmigo?</span></h2>
+      <div>
+        <div class="body">
+          <p>La mayoría de quienes gestionan pauta sólo miran números. La mayoría de quienes diseñan marcas no miran ninguno. Yo miro las dos cosas: si tus anuncios no funcionan, puedo ver si el problema está en la segmentación, en el mensaje o en cómo se ve y está hablando tu marca.</p>
+          <p>Soy diseñadora gráfica y sumé formación en marketing y paid media. La misma persona analiza tu marca, piensa la estrategia y gestiona la pauta.</p>
+        </div>
+        <p class="cierre xp"><span class="ln">No vendo resultados imposibles <span class="sl"></span></span><span class="ln">Trabajo sobre problemas reales.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 FORMA DE TRABAJAR (negro) -->
+<section class="dark flat">
+  <div class="wrap">
+    <div class="sid"><span class="mono sec">05 / Forma de trabajar</span><span class="mono">De la idea al impacto <span class="sl"></span> Sin perder el hilo</span></div>
+    <h2 class="xp t-xl"><span class="ln">Pensar antes de hacer <span class="sl"></span></span><span class="ln">hacer para crecer.</span></h2>
+    <div class="ft-grid">
+      <div class="cell"><div class="lbl">01 / Diagnóstico</div><h3>Entender lo que<br>está pasando</h3><p>Evalúo tu marca, tu comunicación, tu negocio y lo que estás haciendo para crecer. Detecto qué está funcionando, qué no y dónde está el problema.</p></div>
+      <div class="cell"><div class="lbl">02 / Estrategia</div><h3>Encontrar<br>la posición</h3><p>Construyo una base estratégica que ordena. Diagnóstico, concepto, narrativa y arquitectura para marcas que necesitan una dirección más clara para crecer.</p></div>
+      <div class="cell"><div class="lbl">03 / Identidad</div><h3>Volverla<br>reconocible</h3><p>Diseño sistemas visuales y verbales que comuniquen lo que vendés. Desarrollo de identidad, propósito, tono y dirección visual.</p></div>
+      <div class="cell"><div class="lbl">04 / Performance</div><h3>Hacer que la<br>marca crezca</h3><p>Campañas, contenido y pauta conectados con la estrategia. Gestión mensual y optimización continua. Todo orientado a crecer.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 CÓMO ARRANCAMOS -->
+<section class="flat">
+  <div class="wrap">
+    <div class="sid"><span class="mono sec">06 / ¿Cómo arrancamos?</span></div>
+    <h2 class="xp t-lg">¿Por dónde empezar?</h2>
+    <div class="steps">
+      <div class="st"><div class="n">01</div><h3>Me contás qué pasa</h3><p>Completás un formulario breve: qué hace tu marca, en qué momento está y qué querés resolver. No hace falta llegar con todo claro.</p></div>
+      <div class="st"><div class="n">02</div><h3>Evalúo tu caso</h3><p>Analizo tu situación y veo qué tipo de trabajo tiene sentido. A veces lo que pensabas que necesitabas no es lo que conviene primero.</p></div>
+      <div class="st"><div class="n">03</div><h3>Propuesta concreta</h3><p>Te digo qué recomiendo y por qué, con alcance, entregables, tiempos e inversión. Sin vueltas.</p></div>
+      <div class="st"><div class="n">04</div><h3>Empezamos</h3><p>Definimos fechas, accesos y arrancamos a trabajar para escalar tu marca.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 CONTACTO -->
+<section class="flat" id="contacto">
+  <div class="wrap">
+    <div class="sid"><span class="mono sec">07 / Contacto</span></div>
+    <div class="ct-top">
+      <h2 class="xp t-xl"><span class="ln">Traé</span><span class="ln">el problema</span></h2>
+      <p class="lead">No hace falta que tengas todo claro. Hace falta empezar por lo que hoy no está funcionando.</p>
+    </div>
+
+    <form id="cruzaForm">
+      <div class="form-fields"></div>
+      <button type="submit" class="form-btn">Contame qué está pasando <span>→</span></button>
+      <div class="thanks" id="thanks">
+        <p class="big">Ya recibí tu consulta.</p>
+        <p class="small">Reviso lo que me contaste, evalúo la situación de tu marca y me pongo en contacto con vos.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- 08 FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <img class="logo-img" src="cruza-blanco.png" alt="CRUZA®">
+      <div class="foot-contact">
+        <a href="https://www.instagram.com/estudio.cruza/" target="_blank" rel="noopener">@estudio.cruza</a>
+        <a href="mailto:holaestudiocruza@gmail.com">holaestudiocruza@gmail.com</a>
+        <a class="wa-trigger" role="button" tabindex="0">WhatsApp</a>
+        <span>estudiocruza.com.ar</span>
+      </div>
+    </div>
+    <div class="foot-bot mono">
+      <span>Dirección de marca + pauta</span>
+      <span>© 2026 CRUZA® — Estudio independiente</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float wa-trigger" role="button" tabindex="0" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16.04 4C9.9 4 4.9 9 4.9 15.14c0 2.17.64 4.2 1.74 5.92L4.5 28l7.1-2.07a11.1 11.1 0 0 0 4.44.93h.01c6.14 0 11.14-5 11.14-11.14S22.18 4 16.04 4zm0 20.4h-.01a9.2 9.2 0 0 1-4.68-1.28l-.34-.2-3.48 1.01.93-3.39-.22-.35a9.2 9.2 0 0 1-1.4-4.9c0-5.08 4.14-9.21 9.23-9.21 2.46 0 4.78.96 6.52 2.7a9.17 9.17 0 0 1 2.7 6.52c0 5.08-4.14 9.2-9.98 9.2zm5.05-6.89c-.28-.14-1.63-.8-1.88-.9-.25-.09-.43-.14-.62.14-.18.28-.71.9-.87 1.08-.16.18-.32.2-.6.07-.28-.14-1.17-.43-2.22-1.37-.82-.73-1.37-1.63-1.53-1.9-.16-.28-.02-.43.12-.57.13-.13.28-.32.42-.49.14-.16.18-.28.28-.46.09-.18.05-.35-.02-.49-.07-.14-.62-1.5-.85-2.05-.22-.54-.45-.46-.62-.47l-.53-.01c-.18 0-.48.07-.73.35-.25.28-.96.94-.96 2.3 0 1.35.98 2.66 1.12 2.84.14.18 1.94 2.96 4.7 4.15.66.28 1.17.45 1.57.58.66.21 1.26.18 1.73.11.53-.08 1.63-.67 1.86-1.31.23-.64.23-1.19.16-1.31-.07-.12-.25-.19-.53-.33z"/></svg>
+</a>
+
+<div class="wa-modal" id="waModal">
+  <div class="wa-backdrop"></div>
+  <div class="wa-panel">
+    <button class="wa-close" type="button" aria-label="Cerrar">×</button>
+    <div class="wa-grid">
+      <div class="wa-title">
+        <h2 class="xp t-md"><span class="ln">Hablemos <span class="sl"></span></span><span class="ln">pero antes</span><span class="ln">dejame esta info</span></h2>
+      </div>
+      <div class="wa-form">
+        <form id="cruzaFormWa">
+          <div class="form-fields"></div>
+          <button type="submit" class="form-btn">Hablemos por WhatsApp <span>→</span></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// acordeón servicios
+document.querySelectorAll('.item .hd').forEach(hd=>{
+  hd.addEventListener('click',()=>{
+    const it=hd.closest('.item'); const open=it.classList.contains('open');
+    document.querySelectorAll('.item').forEach(i=>{i.classList.remove('open');i.querySelector('.tog').textContent='+';});
+    if(!open){it.classList.add('open');it.querySelector('.tog').textContent='×';}
+  });
+});
+
+// ---- FORMULARIO (mismo form en la landing y en el modal de WhatsApp) ----
+const FORM_FIELDS = `
+  <div class="fgroup">
+    <div class="fgroup-t">Sobre vos</div>
+    <div class="frow3">
+      <div class="field"><label>Nombre <span class="req">*</span></label><input type="text" name="nombre" required autocomplete="name"></div>
+      <div class="field"><label>Mail <span class="req">*</span></label><input type="email" name="mail" required></div>
+      <div class="field"><label>Teléfono <span class="req">*</span></label><input type="text" name="tel" required></div>
+    </div>
+  </div>
+  <div class="more">
+    <div class="fgroup">
+      <div class="fgroup-t">Sobre tu marca</div>
+      <div class="frow3">
+        <div class="field"><label>Nombre de la marca <span class="req">*</span></label><input type="text" name="marca" required></div>
+        <div class="field"><label>Web <span class="opt">(opcional)</span></label><input type="text" name="web" placeholder="tusitio.com"></div>
+        <div class="field"><label>Instagram <span class="opt">(opcional)</span></label><input type="text" name="ig" placeholder="@tumarca"></div>
+      </div>
+    </div>
+    <div class="fgroup">
+      <div class="fgroup-t">¿Qué necesitás?</div>
+      <div class="field full"><label>¿Qué servicio te interesa? <span class="req">*</span> <span class="hint">· podés marcar varios</span></label>
+        <div class="checks svc-checks">
+          <label class="chk"><input type="checkbox" name="servicio" value="Consultoría estratégica"> Consultoría estratégica</label>
+          <label class="chk"><input type="checkbox" name="servicio" value="Branding"> Branding</label>
+          <label class="chk"><input type="checkbox" name="servicio" value="Dirección de marca + pauta"> Dirección de marca + pauta</label>
+          <label class="chk"><input type="checkbox" name="servicio" value="Todavía no sé" data-none="1"> Todavía no sé</label>
+        </div>
+        <div class="svc-err">Elegí al menos un servicio.</div>
+      </div>
+      <div class="field full"><label>¿Qué está pasando hoy que querés cambiar o mejorar? <span class="opt">(opcional)</span></label><textarea name="problema"></textarea></div>
+      <div class="field full"><label>¿Cuánto invertís hoy en pauta por mes, o cuánto podrías invertir? <span class="req">*</span></label>
+        <div>
+          <label class="rad"><input type="radio" name="inv" value="Todavía no invierto" required> Todavía no invierto</label>
+          <label class="rad"><input type="radio" name="inv" value="Hasta $500.000"> Hasta $500.000</label>
+          <label class="rad"><input type="radio" name="inv" value="Entre $500.000 y $1.000.000"> Entre $500.000 y $1.000.000</label>
+          <label class="rad"><input type="radio" name="inv" value="Entre $1.000.000 y $3.000.000"> Entre $1.000.000 y $3.000.000</label>
+          <label class="rad"><input type="radio" name="inv" value="Más de $3.000.000"> Más de $3.000.000</label>
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+function fireLead(){ if(typeof fbq==='function'){ try{ fbq('track','Lead'); }catch(e){} } }
+
+function setupForm(form,onValid){
+  if(!form) return;
+  form.querySelector('.form-fields').innerHTML = FORM_FIELDS;
+  const more = form.querySelector('.more');
+  const revealMore = ()=>{ if(more) more.classList.add('show'); };
+  form.addEventListener('focusin',revealMore);
+  form.querySelector('.form-btn').addEventListener('click',revealMore);
+  const checks = [...form.querySelectorAll('.svc-checks input')];
+  checks.forEach(cb=>cb.addEventListener('change',()=>{
+    if(cb.dataset.none){ if(cb.checked) checks.forEach(o=>{if(!o.dataset.none){o.checked=false;o.closest('.chk').classList.remove('on');}}); }
+    else if(cb.checked){ checks.forEach(o=>{if(o.dataset.none){o.checked=false;o.closest('.chk').classList.remove('on');}}); }
+    cb.closest('.chk').classList.toggle('on',cb.checked);
+  }));
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    revealMore();
+    const svcOk = checks.some(c=>c.checked);
+    form.querySelector('.svc-err').style.display = svcOk?'none':'block';
+    if(!form.reportValidity()) return;
+    if(!svcOk){ form.querySelector('.svc-checks').scrollIntoView({block:'center',behavior:'smooth'}); return; }
+    fireLead();                 // Fase 5: evento Lead a Meta (cuando esté el píxel)
+    onValid(form);              // Fase 2: acá los datos se guardarán en Supabase
+  });
+}
+
+// Formulario de la landing
+setupForm(document.getElementById('cruzaForm'),form=>{
+  form.querySelector('.form-fields').style.display='none';
+  form.querySelector('.form-btn').style.display='none';
+  document.getElementById('thanks').classList.add('show');
+  document.getElementById('contacto').scrollIntoView({behavior:'smooth'});
+});
+
+// Modal de WhatsApp (mismo formulario)
+const waModal=document.getElementById('waModal');
+const openWa=()=>{ waModal.classList.add('show'); document.body.style.overflow='hidden'; };
+const closeWa=()=>{ waModal.classList.remove('show'); document.body.style.overflow=''; };
+document.querySelectorAll('.wa-trigger').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();openWa();}));
+waModal.querySelector('.wa-close').addEventListener('click',closeWa);
+waModal.querySelector('.wa-backdrop').addEventListener('click',closeWa);
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeWa(); });
+
+setupForm(document.getElementById('cruzaFormWa'),form=>{
+  const nombre=(form.querySelector('[name=nombre]').value||'').trim();
+  const servicios=[...form.querySelectorAll('.svc-checks input:checked')].map(c=>c.value).join(', ');
+  const msg='Hola, soy '+nombre+'. Me interesa: '+servicios+'.';
+  const url='https://wa.me/5491130381143?text='+encodeURIComponent(msg);
+  const a=document.createElement('a'); a.href=url; a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove();
+  closeWa();
+});
+</script>
+</body>
+</html>
