@@ -487,7 +487,11 @@ const FORM_FIELDS = `
     </div>
   </div>`;
 
-function fireLead(){ if(typeof fbq==='function'){ try{ fbq('track','Lead'); }catch(e){} } }
+function fireLead(eventId){ if(typeof fbq==='function'){ try{ fbq('track','Lead',{},eventId?{eventID:eventId}:undefined); }catch(e){} } }
+// Id único del evento (para que navegador y servidor no cuenten doble)
+function genEventId(){ try{ if(window.crypto&&crypto.randomUUID) return crypto.randomUUID(); }catch(e){} return 'e'+Date.now()+Math.random().toString(16).slice(2); }
+// Lee una cookie por nombre (para los identificadores de Meta _fbp / _fbc)
+function getCookie(name){ const m=document.cookie.match('(^|;)\\s*'+name+'\\s*=\\s*([^;]+)'); return m?decodeURIComponent(m.pop()):''; }
 
 // Captura de dónde vino el lead (UTM del anuncio)
 function getUTMs(){
@@ -505,7 +509,8 @@ function collectData(form){
   const inv=(form.querySelector('[name="inv"]:checked')||{}).value||'';
   return Object.assign({
     nombre:v('nombre'),mail:v('mail'),telefono:v('tel'),marca:v('marca'),
-    web:v('web'),instagram:v('ig'),servicios,problema:v('problema'),presupuesto:inv
+    web:v('web'),instagram:v('ig'),servicios,problema:v('problema'),presupuesto:inv,
+    event_id:genEventId(), fbp:getCookie('_fbp'), fbc:getCookie('_fbc'), event_source_url:location.href
   },getUTMs());
 }
 // Guarda el lead en Supabase (vía la función /api/lead). Fire-and-forget con keepalive.
@@ -533,8 +538,9 @@ function setupForm(form,onValid){
     form.querySelector('.svc-err').style.display = svcOk?'none':'block';
     if(!form.reportValidity()) return;
     if(!svcOk){ form.querySelector('.svc-checks').scrollIntoView({block:'center',behavior:'smooth'}); return; }
-    saveLead(collectData(form));   // Fase 2: guarda el lead en Supabase (estado "Nuevo")
-    fireLead();                    // Fase 5: evento Lead a Meta (cuando esté el píxel)
+    const data=collectData(form);
+    saveLead(data);                // Fase 2: guarda el lead en Supabase (estado "Nuevo")
+    fireLead(data.event_id);       // Fase 5: evento Lead a Meta (navegador), mismo id que el servidor
     onValid(form);
   });
 }
