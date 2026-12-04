@@ -336,9 +336,72 @@ function bindDnD(){
   });
 }
 async function moveLead(lead,est){
+  if(est==='Ganado' && lead.estado!=='Ganado'){ markGanado(lead); return; }   // flujo especial
   const prev=lead.estado; lead.estado=est; render();         // optimista
   try{ await api('update',{id:lead.id,fields:{estado:est}}); }
   catch(e){ lead.estado=prev; render(); alert('No se pudo mover la tarjeta. Reintentá.'); }
+}
+
+// ---- Flujo Ganado: fee + conversión a Meta + copiar a Notion ----
+function fmtMoney(n){ return '$'+Number(n||0).toLocaleString('es-AR'); }
+function markGanado(lead){
+  const sheet=document.getElementById('sheet');
+  sheet.innerHTML=`
+    <h2>Marcar como Ganado 🎉</h2>
+    <div class="sub">${esc(lead.nombre||'')}${lead.marca?' · '+esc(lead.marca):''}</div>
+    <div class="fld"><label>Fee mensual (ARS)</label><input id="g_fee" type="number" min="0" step="1000" placeholder="Ej: 350000"></div>
+    <div class="sub" style="font-size:12px">Esto marca el lead como Ganado y le avisa a Meta que hubo una venta, con este valor. Después te muestro los datos para copiar a Notion.</div>
+    <div class="sheet-foot">
+      <button class="link" id="g_cancel">Cancelar</button>
+      <div class="right"><button class="btn primary" id="g_ok">Confirmar venta</button></div>
+    </div>`;
+  openModal();
+  document.getElementById('g_fee').focus();
+  document.getElementById('g_cancel').onclick=()=>{ closeModal(); render(); };  // revierte la UI
+  document.getElementById('g_ok').onclick=async()=>{
+    const fee=Number(document.getElementById('g_fee').value)||0;
+    const btn=document.getElementById('g_ok'); btn.disabled=true; btn.textContent='Guardando…';
+    try{
+      await api('ganado',{id:lead.id,fee});
+      lead.estado='Ganado'; lead.fee_mensual=fee; render();
+      showNotion(lead);
+    }catch(e){ btn.disabled=false; btn.textContent='Confirmar venta'; alert('No se pudo marcar como Ganado. Reintentá.'); }
+  };
+}
+function showNotion(lead){
+  const servicios=Array.isArray(lead.servicios)?lead.servicios.join(', '):'';
+  const lines=[
+    'Nombre: '+(lead.nombre||''),
+    'Marca: '+(lead.marca||''),
+    'Mail: '+(lead.mail||''),
+    'WhatsApp: '+(lead.telefono||''),
+    lead.web?'Web: '+lead.web:null,
+    lead.instagram?'Instagram: '+lead.instagram:null,
+    'Servicios: '+servicios,
+    'Presupuesto: '+(lead.presupuesto||''),
+    'Fee mensual: '+fmtMoney(lead.fee_mensual),
+    lead.problema?'Problema: '+lead.problema:null,
+    'Origen: '+(lead.origen||''),
+    lead.notas?'Notas: '+lead.notas:null
+  ].filter(Boolean);
+  const text=lines.join('\n');
+  const sheet=document.getElementById('sheet');
+  sheet.innerHTML=`
+    <h2>¡Cliente cerrado! 🎉</h2>
+    <div class="sub">Conversión enviada a Meta. Copiá estos datos y pegalos en Notion.</div>
+    <textarea id="n_text" readonly style="width:100%;min-height:230px;padding:12px;border:1px solid var(--line);border-radius:3px;font-family:'DM Mono',monospace;font-size:12px;line-height:1.6;resize:vertical">${esc(text)}</textarea>
+    <div class="sheet-foot">
+      <button class="link" id="n_close">Cerrar</button>
+      <div class="right"><button class="btn primary" id="n_copy">Copiar todo</button></div>
+    </div>`;
+  openModal();
+  document.getElementById('n_close').onclick=closeModal;
+  document.getElementById('n_copy').onclick=async()=>{
+    const btn=document.getElementById('n_copy');
+    try{ await navigator.clipboard.writeText(text); }
+    catch(e){ const t=document.getElementById('n_text'); t.removeAttribute('readonly'); t.select(); document.execCommand('copy'); t.setAttribute('readonly','true'); }
+    btn.textContent='¡Copiado!'; setTimeout(()=>{btn.textContent='Copiar todo';},1800);
+  };
 }
 
 // ---- Modal: editar ----
@@ -380,8 +443,17 @@ function openEdit(id){
       presupuesto:g('f_presupuesto')||null,problema:g('f_problema')||null,notas:g('f_notas')||null,
       proxima_accion:g('f_pa')||null,proxima_accion_fecha:g('f_paf')||null
     };
+    const goingGanado = fields.estado==='Ganado' && l.estado!=='Ganado';
     const btn=document.getElementById('saveEdit');btn.disabled=true;btn.textContent='Guardando…';
-    try{ await api('update',{id:l.id,fields}); Object.assign(l,fields); render(); closeModal(); }
+    try{
+      if(goingGanado){
+        const f2=Object.assign({},fields); delete f2.estado;   // el estado+fee lo pone el flujo Ganado
+        await api('update',{id:l.id,fields:f2}); Object.assign(l,f2);
+        closeModal(); markGanado(l);
+      } else {
+        await api('update',{id:l.id,fields}); Object.assign(l,fields); render(); closeModal();
+      }
+    }
     catch(e){ btn.disabled=false;btn.textContent='Guardar'; alert('No se pudo guardar.'); }
   };
 }

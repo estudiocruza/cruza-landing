@@ -1,5 +1,34 @@
 // Puertita del PANEL (privada). Lee y actualiza leads en Supabase.
 // Toda acción exige la contraseña del panel (vive en Vercel, no en el código).
+const crypto = require('crypto');
+function sha256(v) { return crypto.createHash('sha256').update(v).digest('hex'); }
+function normEmail(e) { return String(e || '').trim().toLowerCase(); }
+function normPhone(p) { return String(p || '').replace(/\D/g, ''); }
+
+// Dispara una conversión "Purchase" a Meta (CAPI) cuando se cierra un cliente.
+async function sendPurchase(lead, fee, req) {
+  const token = (process.env.META_CAPI_TOKEN || '').replace(/\s+/g, '');
+  if (!token) return;
+  const PIXEL_ID = '1679472437135295';
+  const ud = {};
+  if (lead.mail) ud.em = [sha256(normEmail(lead.mail))];
+  if (lead.telefono) ud.ph = [sha256(normPhone(lead.telefono))];
+  const ua = req.headers['user-agent'] || ''; if (ua) ud.client_user_agent = ua;
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim(); if (ip) ud.client_ip_address = ip;
+  const event = {
+    event_name: 'Purchase',
+    event_time: Math.floor(Date.now() / 1000),
+    action_source: 'system_generated',
+    event_id: 'ganado_' + (lead.id || Date.now()),
+    user_data: ud,
+    custom_data: { value: Number(fee) || 0, currency: 'ARS' }
+  };
+  const r = await fetch('https://graph.facebook.com/v24.0/' + PIXEL_ID + '/events?access_token=' + encodeURIComponent(token), {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ data: [event] })
+  });
+  if (!r.ok) { const t = await r.text(); console.error('Purchase CAPI', r.status, t); }
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.status(405).json({ error: 'Method not allowed' }); return; }
 
@@ -66,6 +95,23 @@ module.exports = async (req, res) => {
         body: JSON.stringify(row)
       });
       if (!r.ok) { const t = await r.text(); console.error('create', r.status, t); res.status(500).json({ error: 'DB error' }); return; }
+      res.status(200).json({ ok: true });
+      return;
+    }
+
+    if (b.action === 'ganado') {
+      if (!b.id) { res.status(400).json({ error: 'Falta id' }); return; }
+      const fee = Number(b.fee) || 0;
+      const r = await fetch(url + '/rest/v1/leads?id=eq.' + encodeURIComponent(b.id), {
+        method: 'PATCH',
+        headers: Object.assign({ 'Prefer': 'return=representation' }, H),
+        body: JSON.stringify({ estado: 'Ganado', fee_mensual: fee })
+      });
+      if (!r.ok) { const t = await r.text(); console.error('ganado', r.status, t); res.status(500).json({ error: 'DB error' }); return; }
+      const rows = await r.json();
+      const lead = (rows && rows[0]) || {};
+      // Conversión a Meta. Si falla, el lead igual quedó marcado como Ganado.
+      try { await sendPurchase(lead, fee, req); } catch (e) { console.error('purchase exception', e); }
       res.status(200).json({ ok: true });
       return;
     }
