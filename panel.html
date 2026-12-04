@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>CRUZA · Panel de leads</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400;125,500&family=Manrope:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141310; --paper:#ececea; --card:#ffffff;
+  --lima:#cce100; --lima-dk:#a7bb00;
+  --line:#d8d8d4; --muted:#6b6b66; --red:#d8452f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.04em;font-size:11px;color:var(--muted)}
+h1,h2,h3{font-family:'Archivo',sans-serif;font-weight:400}
+
+/* ===== Gate ===== */
+#gate{position:fixed;inset:0;background:var(--ink);display:flex;align-items:center;justify-content:center;z-index:100}
+#gate .box{background:var(--card);padding:40px;border-radius:4px;width:min(90vw,360px)}
+#gate h2{font-size:24px;margin-bottom:6px}
+#gate p{color:var(--muted);font-size:14px;margin-bottom:22px}
+#gate input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:3px;font-family:'DM Mono',monospace;font-size:16px;letter-spacing:.2em;text-align:center}
+#gate input:focus{outline:none;border-color:var(--ink)}
+#gate button{width:100%;margin-top:14px;padding:13px;background:var(--ink);color:var(--paper);border:none;border-radius:3px;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:13px;cursor:pointer}
+#gate .err{color:var(--red);font-size:13px;margin-top:12px;min-height:18px;text-align:center}
+
+/* ===== App ===== */
+#app{display:none;padding:22px 26px 60px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:22px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand h1{font-size:26px;letter-spacing:-.01em}
+.brand span{font-family:'DM Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.actions{display:flex;gap:10px}
+.btn{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.05em;font-size:12px;padding:10px 16px;border-radius:3px;cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--lima);border-color:var(--lima);color:var(--ink)}
+
+/* ===== Métricas ===== */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 18px}
+.metric .n{font-family:'Archivo',sans-serif;font-size:32px;line-height:1}
+.metric .l{margin-top:8px}
+.metric.soon{opacity:.5}
+.metric.soon .n{font-size:16px;color:var(--muted);font-family:'Manrope',sans-serif}
+
+/* ===== Origen ===== */
+details.origen{background:var(--card);border:1px solid var(--line);border-radius:4px;margin-bottom:22px;padding:0 18px}
+details.origen summary{cursor:pointer;padding:15px 0;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.05em;font-size:12px}
+details.origen table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:14px}
+details.origen th{text-align:left;font-family:'DM Mono',monospace;text-transform:uppercase;font-size:10px;letter-spacing:.05em;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--line)}
+details.origen td{padding:8px 10px;border-bottom:1px solid var(--paper)}
+details.origen td.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ===== Kanban ===== */
+.board{display:flex;gap:14px;overflow-x:auto;padding-bottom:16px}
+.col{flex:0 0 260px;background:rgba(0,0,0,.03);border:1px solid var(--line);border-radius:5px;display:flex;flex-direction:column;max-height:calc(100vh - 60px)}
+.col-head{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0}
+.col-head .name{font-family:'DM Mono',monospace;text-transform:uppercase;font-size:11px;letter-spacing:.04em}
+.col-head .cnt{font-family:'Archivo',sans-serif;font-size:14px;background:var(--ink);color:var(--paper);min-width:22px;height:22px;border-radius:11px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.col[data-estado="Ganado"] .col-head .cnt{background:var(--lima-dk)}
+.col[data-estado="Perdido"] .col-head .cnt{background:var(--muted)}
+.col-body{padding:10px;overflow-y:auto;flex:1;min-height:60px}
+.col-body.drop{background:rgba(204,225,0,.18)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px;margin-bottom:10px;cursor:grab;transition:box-shadow .12s}
+.card:hover{box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.card.dragging{opacity:.4}
+.card .cn{font-family:'Archivo',sans-serif;font-size:16px;line-height:1.1}
+.card .cm{font-size:12px;color:var(--muted);margin-top:2px}
+.card .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.tag{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.03em;padding:3px 6px;border-radius:3px;background:var(--paper);color:var(--muted)}
+.tag.bud{background:var(--ink);color:var(--paper)}
+.tag.org{background:var(--lima);color:var(--ink)}
+.card .next{margin-top:9px;font-size:11px;padding:5px 7px;border-radius:3px;background:var(--paper);display:flex;gap:5px;align-items:baseline}
+.card .next.over{background:#fbe3de;color:var(--red)}
+.card .next.today{background:var(--lima);color:var(--ink)}
+.card .next .d{font-family:'DM Mono',monospace;font-size:10px;white-space:nowrap}
+.card .note-dot{margin-top:8px;font-size:11px;color:var(--muted)}
+
+/* ===== Modal ===== */
+.modal{position:fixed;inset:0;background:rgba(20,19,16,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.show{display:flex}
+.sheet{background:var(--card);border-radius:6px;width:min(94vw,560px);max-height:92vh;overflow-y:auto;padding:26px 28px}
+.sheet h2{font-size:22px;margin-bottom:2px}
+.sheet .sub{color:var(--muted);font-size:13px;margin-bottom:20px}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-family:'DM Mono',monospace;text-transform:uppercase;font-size:10px;letter-spacing:.05em;color:var(--muted);margin-bottom:5px}
+.fld input,.fld select,.fld textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:3px;font-family:'Manrope',sans-serif;font-size:14px;background:#fff}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--ink)}
+.fld textarea{resize:vertical;min-height:58px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sheet-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px}
+.sheet-foot .right{display:flex;gap:10px}
+.link{background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline}
+.msg{text-align:center;color:var(--muted);padding:40px;font-size:14px}
+</style>
+</head>
+<body>
+
+<!-- Gate -->
+<div id="gate">
+  <div class="box">
+    <h2>Panel CRUZA</h2>
+    <p>Ingresá la contraseña para ver tus leads.</p>
+    <input id="pw" type="password" inputmode="numeric" placeholder="••••••" autocomplete="off">
+    <button id="pwBtn">Entrar</button>
+    <div class="err" id="pwErr"></div>
+  </div>
+</div>
+
+<!-- App -->
+<div id="app">
+  <div class="top">
+    <div class="brand"><h1>Leads</h1><span>CRUZA®</span></div>
+    <div class="actions">
+      <button class="btn" id="reloadBtn">Actualizar</button>
+      <button class="btn primary" id="addBtn">+ Agregar lead</button>
+    </div>
+  </div>
+
+  <div class="metrics" id="metrics"></div>
+
+  <details class="origen" id="origenBox">
+    <summary>Vista por origen — qué trajo cada anuncio</summary>
+    <table><thead><tr><th>Origen</th><th class="num">Leads</th><th class="num">Ganados</th><th class="num">Tasa</th></tr></thead><tbody id="origenBody"></tbody></table>
+  </details>
+
+  <div class="board" id="board"></div>
+</div>
+
+<!-- Modal editar / agregar -->
+<div class="modal" id="modal">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+const ESTADOS=['Nuevo','Contactado','Propuesta enviada','Respondió','Ganado','Perdido'];
+const PRESUPUESTOS=['Todavía no invierto','Hasta $500.000','Entre $500.000 y $1.000.000','Entre $1.000.000 y $3.000.000','Más de $3.000.000'];
+let PW=sessionStorage.getItem('cruza_pw')||'';
+let LEADS=[];
+
+// ---- API ----
+async function api(action,payload){
+  const r=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(Object.assign({password:PW,action},payload||{}))});
+  if(r.status===401){const e=new Error('auth');e.auth=true;throw e;}
+  if(!r.ok) throw new Error('error');
+  return r.json();
+}
+
+// ---- Helpers ----
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function nextClass(fecha){ if(!fecha) return ''; const t=todayStr(); if(fecha<t) return 'over'; if(fecha===t) return 'today'; return ''; }
+function fmtDate(f){ if(!f) return ''; const [y,m,d]=f.split('-'); return d+'/'+m; }
+
+// ---- Gate ----
+const gate=document.getElementById('gate'), app=document.getElementById('app');
+function showApp(){gate.style.display='none';app.style.display='block';}
+function showGate(msg){gate.style.display='flex';app.style.display='none';if(msg)document.getElementById('pwErr').textContent=msg;document.getElementById('pw').focus();}
+async function tryLoad(){
+  try{ const res=await api('list'); LEADS=res.leads||[]; render(); showApp(); }
+  catch(e){ if(e.auth){ sessionStorage.removeItem('cruza_pw'); PW=''; showGate('Contraseña incorrecta.'); } else { showGate('No se pudo conectar. Reintentá.'); } }
+}
+document.getElementById('pwBtn').onclick=()=>{
+  PW=document.getElementById('pw').value.trim();
+  sessionStorage.setItem('cruza_pw',PW);
+  document.getElementById('pwErr').textContent='';
+  tryLoad();
+};
+document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('pwBtn').click();});
+
+// ---- Render ----
+function render(){ renderMetrics(); renderOrigen(); renderBoard(); }
+
+function renderMetrics(){
+  const total=LEADS.length;
+  const ganados=LEADS.filter(l=>l.estado==='Ganado').length;
+  const tasa=total?Math.round(ganados/total*100):0;
+  document.getElementById('metrics').innerHTML=`
+    <div class="metric"><div class="n">${total}</div><div class="l mono">Leads totales</div></div>
+    <div class="metric"><div class="n">${ganados}</div><div class="l mono">Ganados</div></div>
+    <div class="metric"><div class="n">${tasa}%</div><div class="l mono">Tasa de conversión</div></div>
+    <div class="metric soon"><div class="n">— por lead</div><div class="l mono">Costo · Fase 6</div></div>
+    <div class="metric soon"><div class="n">— por cliente</div><div class="l mono">Costo · Fase 6</div></div>`;
+}
+
+function renderOrigen(){
+  const map={};
+  LEADS.forEach(l=>{ const o=l.origen||'directo / orgánico'; (map[o]=map[o]||{leads:0,ganados:0}); map[o].leads++; if(l.estado==='Ganado')map[o].ganados++; });
+  const rows=Object.entries(map).sort((a,b)=>b[1].leads-a[1].leads);
+  document.getElementById('origenBody').innerHTML = rows.length? rows.map(([o,v])=>
+    `<tr><td>${esc(o)}</td><td class="num">${v.leads}</td><td class="num">${v.ganados}</td><td class="num">${v.leads?Math.round(v.ganados/v.leads*100):0}%</td></tr>`).join('')
+    : `<tr><td colspan="4" style="color:var(--muted);padding:12px 10px">Todavía no hay leads.</td></tr>`;
+}
+
+function renderBoard(){
+  const board=document.getElementById('board');
+  board.innerHTML = ESTADOS.map(est=>{
+    const items=LEADS.filter(l=>(l.estado||'Nuevo')===est);
+    return `<div class="col" data-estado="${est}">
+      <div class="col-head"><span class="name">${est}</span><span class="cnt">${items.length}</span></div>
+      <div class="col-body" data-estado="${est}">${items.map(cardHTML).join('')}</div>
+    </div>`;
+  }).join('');
+  bindDnD();
+}
+
+function cardHTML(l){
+  const servicios=Array.isArray(l.servicios)?l.servicios.join(', '):'';
+  const nc=nextClass(l.proxima_accion_fecha);
+  const nextBlock = (l.proxima_accion||l.proxima_accion_fecha)
+    ? `<div class="next ${nc}"><span>${esc(l.proxima_accion||'Próxima acción')}</span>${l.proxima_accion_fecha?`<span class="d">${fmtDate(l.proxima_accion_fecha)}</span>`:''}</div>` : '';
+  return `<div class="card" draggable="true" data-id="${esc(l.id)}">
+    <div class="cn">${esc(l.nombre||'(sin nombre)')}</div>
+    ${l.marca?`<div class="cm">${esc(l.marca)}</div>`:''}
+    <div class="tags">
+      ${servicios?`<span class="tag">${esc(servicios)}</span>`:''}
+      ${l.presupuesto?`<span class="tag bud">${esc(l.presupuesto)}</span>`:''}
+      ${l.origen?`<span class="tag org">${esc(l.origen)}</span>`:''}
+    </div>
+    ${nextBlock}
+    ${l.notas?`<div class="note-dot">✎ ${esc(l.notas.slice(0,60))}${l.notas.length>60?'…':''}</div>`:''}
+  </div>`;
+}
+
+// ---- Drag & drop ----
+let dragId=null;
+function bindDnD(){
+  document.querySelectorAll('.card').forEach(c=>{
+    c.addEventListener('dragstart',e=>{dragId=c.dataset.id;c.classList.add('dragging');});
+    c.addEventListener('dragend',()=>{dragId=null;c.classList.remove('dragging');document.querySelectorAll('.col-body').forEach(b=>b.classList.remove('drop'));});
+    c.addEventListener('click',()=>openEdit(c.dataset.id));
+  });
+  document.querySelectorAll('.col-body').forEach(body=>{
+    body.addEventListener('dragover',e=>{e.preventDefault();body.classList.add('drop');});
+    body.addEventListener('dragleave',()=>body.classList.remove('drop'));
+    body.addEventListener('drop',e=>{e.preventDefault();body.classList.remove('drop');
+      const est=body.dataset.estado; if(!dragId) return;
+      const lead=LEADS.find(l=>String(l.id)===String(dragId)); if(!lead||lead.estado===est) return;
+      moveLead(lead,est);
+    });
+  });
+}
+async function moveLead(lead,est){
+  const prev=lead.estado; lead.estado=est; render();         // optimista
+  try{ await api('update',{id:lead.id,fields:{estado:est}}); }
+  catch(e){ lead.estado=prev; render(); alert('No se pudo mover la tarjeta. Reintentá.'); }
+}
+
+// ---- Modal: editar ----
+function openEdit(id){
+  const l=LEADS.find(x=>String(x.id)===String(id)); if(!l) return;
+  const servicios=Array.isArray(l.servicios)?l.servicios.join(', '):'';
+  const sheet=document.getElementById('sheet');
+  sheet.innerHTML=`
+    <h2>${esc(l.nombre||'Lead')}</h2>
+    <div class="sub">${l.origen?('Origen: '+esc(l.origen)+' · '):''}${l.created_at?('Entró '+new Date(l.created_at).toLocaleDateString('es-AR')):''}</div>
+    <div class="fld"><label>Estado</label><select id="f_estado">${ESTADOS.map(e=>`<option ${e===l.estado?'selected':''}>${e}</option>`).join('')}</select></div>
+    <div class="row2">
+      <div class="fld"><label>Nombre</label><input id="f_nombre" value="${esc(l.nombre)}"></div>
+      <div class="fld"><label>Marca</label><input id="f_marca" value="${esc(l.marca)}"></div>
+    </div>
+    <div class="row2">
+      <div class="fld"><label>Mail</label><input id="f_mail" value="${esc(l.mail)}"></div>
+      <div class="fld"><label>Teléfono</label><input id="f_telefono" value="${esc(l.telefono)}"></div>
+    </div>
+    <div class="fld"><label>Servicios (separados por coma)</label><input id="f_servicios" value="${esc(servicios)}"></div>
+    <div class="fld"><label>Presupuesto</label><select id="f_presupuesto"><option value="">—</option>${PRESUPUESTOS.map(p=>`<option ${p===l.presupuesto?'selected':''}>${p}</option>`).join('')}${(l.presupuesto&&!PRESUPUESTOS.includes(l.presupuesto))?`<option selected>${esc(l.presupuesto)}</option>`:''}</select></div>
+    <div class="fld"><label>Problema / qué necesita</label><textarea id="f_problema">${esc(l.problema)}</textarea></div>
+    <div class="fld"><label>Notas (privadas)</label><textarea id="f_notas">${esc(l.notas)}</textarea></div>
+    <div class="row2">
+      <div class="fld"><label>Próxima acción</label><input id="f_pa" value="${esc(l.proxima_accion)}" placeholder="Ej: mandar propuesta"></div>
+      <div class="fld"><label>Fecha</label><input id="f_paf" type="date" value="${esc(l.proxima_accion_fecha)}"></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="link" id="closeEdit">Cerrar</button>
+      <div class="right"><button class="btn primary" id="saveEdit">Guardar</button></div>
+    </div>`;
+  openModal();
+  document.getElementById('closeEdit').onclick=closeModal;
+  document.getElementById('saveEdit').onclick=async()=>{
+    const g=id=>document.getElementById(id).value.trim();
+    const fields={
+      estado:g('f_estado'),nombre:g('f_nombre'),marca:g('f_marca'),mail:g('f_mail'),telefono:g('f_telefono'),
+      servicios:g('f_servicios')?g('f_servicios').split(',').map(s=>s.trim()).filter(Boolean):[],
+      presupuesto:g('f_presupuesto')||null,problema:g('f_problema')||null,notas:g('f_notas')||null,
+      proxima_accion:g('f_pa')||null,proxima_accion_fecha:g('f_paf')||null
+    };
+    const btn=document.getElementById('saveEdit');btn.disabled=true;btn.textContent='Guardando…';
+    try{ await api('update',{id:l.id,fields}); Object.assign(l,fields); render(); closeModal(); }
+    catch(e){ btn.disabled=false;btn.textContent='Guardar'; alert('No se pudo guardar.'); }
+  };
+}
+
+// ---- Modal: agregar ----
+function openAdd(){
+  const sheet=document.getElementById('sheet');
+  sheet.innerHTML=`
+    <h2>Agregar lead</h2>
+    <div class="sub">Para contactos que llegan fuera de un anuncio (referido, DM, etc.). Se marca con origen "fuera de anuncio".</div>
+    <div class="row2">
+      <div class="fld"><label>Nombre</label><input id="a_nombre"></div>
+      <div class="fld"><label>Marca</label><input id="a_marca"></div>
+    </div>
+    <div class="row2">
+      <div class="fld"><label>Mail</label><input id="a_mail"></div>
+      <div class="fld"><label>Teléfono</label><input id="a_telefono"></div>
+    </div>
+    <div class="fld"><label>Servicios (separados por coma)</label><input id="a_servicios"></div>
+    <div class="fld"><label>Presupuesto</label><select id="a_presupuesto"><option value="">—</option>${PRESUPUESTOS.map(p=>`<option>${p}</option>`).join('')}</select></div>
+    <div class="fld"><label>Problema / qué necesita</label><textarea id="a_problema"></textarea></div>
+    <div class="fld"><label>Notas</label><textarea id="a_notas"></textarea></div>
+    <div class="sheet-foot">
+      <button class="link" id="closeAdd">Cerrar</button>
+      <div class="right"><button class="btn primary" id="saveAdd">Agregar</button></div>
+    </div>`;
+  openModal();
+  document.getElementById('closeAdd').onclick=closeModal;
+  document.getElementById('saveAdd').onclick=async()=>{
+    const g=id=>document.getElementById(id).value.trim();
+    if(!g('a_nombre')){alert('Poné al menos un nombre.');return;}
+    const fields={nombre:g('a_nombre'),marca:g('a_marca'),mail:g('a_mail'),telefono:g('a_telefono'),
+      servicios:g('a_servicios')?g('a_servicios').split(',').map(s=>s.trim()).filter(Boolean):[],
+      presupuesto:g('a_presupuesto')||null,problema:g('a_problema')||null,notas:g('a_notas')||null};
+    const btn=document.getElementById('saveAdd');btn.disabled=true;btn.textContent='Agregando…';
+    try{ await api('create',{fields}); closeModal(); await tryLoad(); }
+    catch(e){ btn.disabled=false;btn.textContent='Agregar'; alert('No se pudo agregar.'); }
+  };
+}
+
+// ---- Modal plumbing ----
+const modal=document.getElementById('modal');
+function openModal(){modal.classList.add('show');}
+function closeModal(){modal.classList.remove('show');}
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+document.getElementById('addBtn').onclick=openAdd;
+document.getElementById('reloadBtn').onclick=tryLoad;
+
+// ---- Init ----
+if(PW){ tryLoad(); } else { showGate(); }
+</script>
+</body>
+</html>
