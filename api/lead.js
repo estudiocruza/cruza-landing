@@ -69,7 +69,9 @@ module.exports = async (req, res) => {
       utm_source: b.utm_source || null,
       utm_medium: b.utm_medium || null,
       utm_campaign: b.utm_campaign || null,
-      utm_content: b.utm_content || null
+      utm_content: b.utm_content || null,
+      fbp: b.fbp || null,
+      fbc: b.fbc || null
     };
 
     const url = (process.env.SUPABASE_URL || '').trim();

@@ -13,6 +13,8 @@ async function sendPurchase(lead, fee, req) {
   const ud = {};
   if (lead.mail) ud.em = [sha256(normEmail(lead.mail))];
   if (lead.telefono) ud.ph = [sha256(normPhone(lead.telefono))];
+  if (lead.fbp) ud.fbp = lead.fbp;
+  if (lead.fbc) ud.fbc = lead.fbc;
   const ua = req.headers['user-agent'] || ''; if (ua) ud.client_user_agent = ua;
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim(); if (ip) ud.client_ip_address = ip;
   const event = {
