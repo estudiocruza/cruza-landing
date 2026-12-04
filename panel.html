@@ -180,8 +180,8 @@ details.origen td.num,details.origen th.num{text-align:right;font-variant-numeri
 const ESTADOS=['Nuevo','Contactado','Propuesta enviada','Respondió','Ganado','Perdido'];
 const PRESUPUESTOS=['Todavía no invierto','Hasta $500.000','Entre $500.000 y $1.000.000','Entre $1.000.000 y $3.000.000','Más de $3.000.000'];
 const COLORS={'Nuevo':'#7c5cfc','Contactado':'#3f51b5','Propuesta enviada':'#3fa0e0','Respondió':'#4aa391','Ganado':'#cce100','Perdido':'#5f5f58'};
-// Color legible sobre fondo blanco (el lima es muy claro para texto)
-function rc(e){ return e==='Ganado'?'#8f9f00':COLORS[e]; }
+// Texto legible sobre el color de cada estado (tinta sobre lima, blanco sobre el resto)
+function fg(e){ return e==='Ganado'?'#141310':'#fff'; }
 let VIEW=sessionStorage.getItem('cruza_view')||'board';
 let PW=sessionStorage.getItem('cruza_pw')||'';
 let LEADS=[];
@@ -245,7 +245,7 @@ function renderList(){
       <td>${esc(l.origen)||'<span class="sub">—</span>'}</td>
       <td>${fecha}</td>
       <td>${next}</td>
-      <td><select data-id="${esc(l.id)}" style="color:${rc(l.estado||'Nuevo')};border-color:${rc(l.estado||'Nuevo')};font-weight:600">${ESTADOS.map(e=>`<option style="color:${rc(e)}" ${e===(l.estado||'Nuevo')?'selected':''}>${e}</option>`).join('')}</select></td>
+      <td><select data-id="${esc(l.id)}" style="background:${COLORS[l.estado||'Nuevo']};color:${fg(l.estado||'Nuevo')};border-color:${COLORS[l.estado||'Nuevo']};font-weight:600">${ESTADOS.map(e=>`<option style="background:${COLORS[e]};color:${fg(e)}" ${e===(l.estado||'Nuevo')?'selected':''}>${e}</option>`).join('')}</select></td>
     </tr>`;
   }).join('');
   document.getElementById('list').innerHTML = LEADS.length
