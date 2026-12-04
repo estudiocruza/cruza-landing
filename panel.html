@@ -49,6 +49,37 @@ h1,h2,h3{font-family:'Archivo',sans-serif;font-weight:400}
 .metric.soon{opacity:.5}
 .metric.soon .n{font-size:16px;color:var(--muted);font-family:'Manrope',sans-serif}
 
+/* ===== Conteo por etapa ===== */
+.estados{margin-bottom:22px}
+.estado-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-bottom:12px;background:var(--line)}
+.estado-bar i{display:block;height:100%}
+.estado-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+.ecard{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 14px}
+.ecard .top{display:flex;align-items:center;gap:7px}
+.ecard .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.ecard .en{font-family:'DM Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.ecard .ev{font-family:'Archivo',sans-serif;font-size:26px;line-height:1;margin-top:7px}
+
+/* ===== Toggle de vista ===== */
+.leads-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.leads-head .mono{font-size:12px}
+.toggle{display:inline-flex;border:1px solid var(--ink);border-radius:3px;overflow:hidden}
+.toggle button{font-family:'DM Mono',monospace;text-transform:uppercase;font-size:11px;letter-spacing:.04em;padding:7px 14px;border:none;background:transparent;color:var(--ink);cursor:pointer}
+.toggle button.on{background:var(--ink);color:var(--paper)}
+
+/* ===== Lista (tabla) ===== */
+.list{background:var(--card);border:1px solid var(--line);border-radius:5px;overflow:auto}
+table.leads-t{width:100%;border-collapse:collapse;font-size:13px;min-width:880px}
+table.leads-t th{text-align:left;font-family:'DM Mono',monospace;text-transform:uppercase;font-size:10px;letter-spacing:.04em;color:var(--muted);padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.leads-t td{padding:11px 12px;border-bottom:1px solid var(--paper);vertical-align:top}
+table.leads-t tr:hover td{background:rgba(0,0,0,.02)}
+table.leads-t .name{font-family:'Archivo',sans-serif;font-size:15px;cursor:pointer}
+table.leads-t .name:hover{color:var(--lima-dk)}
+table.leads-t .sub{color:var(--muted);font-size:12px}
+table.leads-t .next.over{color:var(--red)}
+table.leads-t .next.today{color:var(--lima-dk);font-weight:600}
+table.leads-t select{font-family:'DM Mono',monospace;font-size:11px;padding:5px 7px;border:1px solid var(--line);border-radius:3px;background:#fff;cursor:pointer}
+
 /* ===== Origen ===== */
 details.origen{background:var(--card);border:1px solid var(--line);border-radius:4px;margin-bottom:22px;padding:0 18px}
 details.origen summary{cursor:pointer;padding:15px 0;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.05em;font-size:12px}
@@ -125,13 +156,19 @@ details.origen td.num{text-align:right;font-variant-numeric:tabular-nums}
   </div>
 
   <div class="metrics" id="metrics"></div>
+  <div class="estados" id="estados"></div>
 
   <details class="origen" id="origenBox">
     <summary>Vista por origen — qué trajo cada anuncio</summary>
     <table><thead><tr><th>Origen</th><th class="num">Leads</th><th class="num">Ganados</th><th class="num">Tasa</th></tr></thead><tbody id="origenBody"></tbody></table>
   </details>
 
+  <div class="leads-head">
+    <span class="mono">Leads</span>
+    <div class="toggle"><button data-view="list">Lista</button><button data-view="board">Columnas</button></div>
+  </div>
   <div class="board" id="board"></div>
+  <div class="list" id="list"></div>
 </div>
 
 <!-- Modal editar / agregar -->
@@ -142,6 +179,8 @@ details.origen td.num{text-align:right;font-variant-numeric:tabular-nums}
 <script>
 const ESTADOS=['Nuevo','Contactado','Propuesta enviada','Respondió','Ganado','Perdido'];
 const PRESUPUESTOS=['Todavía no invierto','Hasta $500.000','Entre $500.000 y $1.000.000','Entre $1.000.000 y $3.000.000','Más de $3.000.000'];
+const COLORS={'Nuevo':'#3b6fd4','Contactado':'#e0a92e','Propuesta enviada':'#8b5cf6','Respondió':'#14b8a6','Ganado':'#a7bb00','Perdido':'#9a9a94'};
+let VIEW=sessionStorage.getItem('cruza_view')||'board';
 let PW=sessionStorage.getItem('cruza_pw')||'';
 let LEADS=[];
 
@@ -177,7 +216,52 @@ document.getElementById('pwBtn').onclick=()=>{
 document.getElementById('pw').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('pwBtn').click();});
 
 // ---- Render ----
-function render(){ renderMetrics(); renderOrigen(); renderBoard(); }
+function render(){ renderMetrics(); renderEstados(); renderOrigen(); renderBoard(); renderList(); applyView(); }
+
+function renderEstados(){
+  const total=LEADS.length||1;
+  const counts=ESTADOS.map(e=>({e,n:LEADS.filter(l=>(l.estado||'Nuevo')===e).length}));
+  const bar=counts.filter(c=>c.n>0).map(c=>`<i style="width:${c.n/total*100}%;background:${COLORS[c.e]}"></i>`).join('');
+  const cards=counts.map(c=>`<div class="ecard"><div class="top"><span class="dot" style="background:${COLORS[c.e]}"></span><span class="en">${c.e}</span></div><div class="ev">${c.n}</div></div>`).join('');
+  document.getElementById('estados').innerHTML=`<div class="estado-bar">${bar}</div><div class="estado-cards">${cards}</div>`;
+}
+
+function renderList(){
+  const body=LEADS.map(l=>{
+    const servicios=Array.isArray(l.servicios)?l.servicios.join(', '):'';
+    const nc=nextClass(l.proxima_accion_fecha);
+    const next=(l.proxima_accion||l.proxima_accion_fecha)
+      ? `<span class="next ${nc}">${esc(l.proxima_accion||'')}${l.proxima_accion_fecha?' ('+fmtDate(l.proxima_accion_fecha)+')':''}</span>`
+      : '<span class="sub">—</span>';
+    const fecha=l.created_at?new Date(l.created_at).toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'}):'';
+    return `<tr>
+      <td><span class="name" data-id="${esc(l.id)}">${esc(l.nombre||'(sin nombre)')}</span>${l.marca?`<div class="sub">${esc(l.marca)}</div>`:''}</td>
+      <td>${esc(l.telefono)||'<span class="sub">—</span>'}</td>
+      <td>${esc(l.mail)||'<span class="sub">—</span>'}</td>
+      <td>${esc(servicios)||'<span class="sub">—</span>'}</td>
+      <td>${esc(l.presupuesto)||'<span class="sub">—</span>'}</td>
+      <td>${esc(l.origen)||'<span class="sub">—</span>'}</td>
+      <td>${fecha}</td>
+      <td>${next}</td>
+      <td><select data-id="${esc(l.id)}">${ESTADOS.map(e=>`<option ${e===(l.estado||'Nuevo')?'selected':''}>${e}</option>`).join('')}</select></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('list').innerHTML = LEADS.length
+    ? `<table class="leads-t"><thead><tr><th>Nombre / marca</th><th>WhatsApp</th><th>Email</th><th>Servicios</th><th>Presupuesto</th><th>Origen</th><th>Fecha</th><th>Próx. acción</th><th>Estado</th></tr></thead><tbody>${body}</tbody></table>`
+    : `<div class="msg">Todavía no hay leads.</div>`;
+  document.querySelectorAll('#list .name').forEach(n=>n.onclick=()=>openEdit(n.dataset.id));
+  document.querySelectorAll('#list select').forEach(s=>s.onchange=()=>{
+    const lead=LEADS.find(l=>String(l.id)===String(s.dataset.id)); if(!lead) return;
+    moveLead(lead,s.value);
+  });
+}
+
+function applyView(){
+  document.getElementById('board').style.display = VIEW==='board'?'flex':'none';
+  document.getElementById('list').style.display = VIEW==='list'?'block':'none';
+  document.querySelectorAll('.toggle button').forEach(b=>b.classList.toggle('on',b.dataset.view===VIEW));
+}
+document.querySelectorAll('.toggle button').forEach(b=>b.onclick=()=>{VIEW=b.dataset.view;sessionStorage.setItem('cruza_view',VIEW);applyView();});
 
 function renderMetrics(){
   const total=LEADS.length;
